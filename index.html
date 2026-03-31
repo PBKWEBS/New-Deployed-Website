@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PBK Webs | WhatsApp API & Automation</title>
+    <meta name="description" content="Best WhatsApp API provider in India with automation, chatbot, bulk messaging & CRM integrations.">
+    <meta name="keywords" content="WhatsApp API, WhatsApp Automation, Bulk Messaging, Chatbot, CRM, PBK Webs">
+    <meta name="author" content="PBK Webs">
+    <meta property="og:title" content="PBK Webs | WhatsApp API & Automation">
+    <meta property="og:description" content="Best WhatsApp API provider in India with automation, chatbot, bulk messaging & CRM integrations.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://pbkwebs.com">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 50: '#f0f3ff', 100: '#dde3ff', 200: '#b3bfff', 300: '#7a8fff', 400: '#4a5fff', 500: '#1a2a6c', 600: '#152258', 700: '#101a44', 800: '#0b1230', 900: '#060a1c' },
+                        gold: { 50: '#fff9eb', 100: '#ffefc2', 200: '#ffe099', 300: '#ffd166', 400: '#ffc233', 500: '#d4a017', 600: '#b8860b', 700: '#8b6508', 800: '#5e4405', 900: '#312303' },
+                        accent: { blue: '#3b82f6', purple: '#8b5cf6', cyan: '#06b6d4', emerald: '#10b981' }
+                    },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; overflow-x: hidden; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #d4a017, #1a2a6c); border-radius: 4px; }
+
+        /* Sticky top bar */
+        .sticky-bar { background: linear-gradient(90deg, #d4a017, #b8860b, #d4a017); background-size: 200% 100%; animation: shimmer 3s ease-in-out infinite; }
+        @keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+        /* Glassmorphism */
+        .glass { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.12); }
+        .glass-light { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .glass-card { background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .glass-card:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(212, 160, 23, 0.4); transform: translateY(-8px) scale(1.02); box-shadow: 0 25px 60px rgba(212, 160, 23, 0.15); }
+
+        /* Hero gradient */
+        .hero-gradient { background: linear-gradient(135deg, #0a0f2c 0%, #1a2a6c 30%, #0f1b4d 60%, #0a0f2c 100%); }
+
+        /* Section gradients */
+        .section-dark { background: linear-gradient(180deg, #0a0f2c, #111936, #0a0f2c); }
+        .section-navy { background: linear-gradient(135deg, #0d1429 0%, #1a2a6c 50%, #0d1429 100%); }
+        .section-mixed { background: linear-gradient(180deg, #0a0f2c 0%, #0f1b3d 50%, #0a0f2c 100%); }
+
+        /* Floating animation */
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .float-anim { animation: float 6s ease-in-out infinite; }
+        .float-anim-delay { animation: float 6s ease-in-out 2s infinite; }
+
+        /* Glow effects */
+        .glow-gold { box-shadow: 0 0 30px rgba(212, 160, 23, 0.3); }
+        .glow-blue { box-shadow: 0 0 30px rgba(26, 42, 108, 0.4); }
+        .text-gradient { background: linear-gradient(135deg, #d4a017, #ffd166, #d4a017); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .text-gradient-blue { background: linear-gradient(135deg, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        /* Button animations */
+        .btn-primary { background: linear-gradient(135deg, #d4a017, #b8860b); transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .btn-primary::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s ease; }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212, 160, 23, 0.4); }
+
+        .btn-secondary { background: transparent; border: 2px solid rgba(212, 160, 23, 0.5); transition: all 0.3s ease; }
+        .btn-secondary:hover { background: rgba(212, 160, 23, 0.1); border-color: #d4a017; transform: translateY(-2px); }
+
+        /* Carousel */
+        .carousel-container { overflow: hidden; position: relative; }
+        .carousel-track { display: flex; animation: scroll 30s linear infinite; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* Particle effect */
+        .particle { position: absolute; width: 4px; height: 4px; background: rgba(212, 160, 23, 0.3); border-radius: 50%; animation: particleFloat 8s ease-in-out infinite; }
+        @keyframes particleFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            25% { transform: translate(100px, -50px) scale(1.5); opacity: 0.6; }
+            50% { transform: translate(-50px, -100px) scale(1); opacity: 0.3; }
+            75% { transform: translate(50px, 50px) scale(1.2); opacity: 0.5; }
+        }
+
+        /* Neumorphism */
+        .neu-card { background: linear-gradient(145deg, #111936, #0d1429); box-shadow: 8px 8px 16px #080c1e, -8px -8px 16px #1a2a54; border-radius: 16px; transition: all 0.4s ease; }
+        .neu-card:hover { box-shadow: 12px 12px 24px #080c1e, -12px -12px 24px #1a2a54; transform: translateY(-4px); }
+
+        /* Pricing card */
+        .pricing-popular { position: relative; border: 2px solid #d4a017; }
+        .pricing-popular::before { content: 'Most Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #d4a017, #b8860b); color: white; padding: 4px 20px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+
+        /* WhatsApp floating button */
+        .whatsapp-float { position: fixed; bottom: 24px; right: 24px; z-index: 1000; width: 60px; height: 60px; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); transition: all 0.3s ease; animation: pulse-wa 2s ease-in-out infinite; }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6); }
+        @keyframes pulse-wa { 0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); } 50% { box-shadow: 0 4px 30px rgba(37, 211, 102, 0.6), 0 0 0 15px rgba(37, 211, 102, 0.1); } }
+
+        /* Reveal animations */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-60px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(60px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+
+        /* Counter animation */
+        .counter { font-variant-numeric: tabular-nums; }
+
+        /* Gradient borders */
+        .gradient-border { position: relative; }
+        .gradient-border::before { content: ''; position: absolute; inset: -2px; background: linear-gradient(135deg, #d4a017, #1a2a6c, #d4a017); border-radius: inherit; z-index: -1; }
+
+        /* Grid pattern bg */
+        .grid-pattern { background-image: radial-gradient(rgba(212, 160, 23, 0.08) 1px, transparent 1px); background-size: 40px 40px; }
+
+        /* Logo clients carousel */
+        .clients-track { display: flex; animation: scrollClients 20s linear infinite; }
+        @keyframes scrollClients { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* Accordion */
+        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .faq-content.open { max-height: 500px; }
+
+        /* Nav active */
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #d4a017; transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Mobile menu */
+        .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease; }
+        .mobile-menu.open { transform: translateX(0); }
+
+        /* Typing effect */
+        .typewriter { overflow: hidden; white-space: nowrap; border-right: 3px solid #d4a017; animation: typing 3s steps(40) 1s forwards, blink 0.7s step-end infinite; width: 0; }
+        @keyframes typing { from { width: 0; } to { width: 100%; } }
+        @keyframes blink { 50% { border-color: transparent; } }
+
+        /* Feature icon hover */
+        .feature-icon { transition: all 0.4s ease; }
+        .feature-icon:hover { transform: rotateY(180deg); }
+
+        /* Stats counter bg */
+        .stats-bg { background: linear-gradient(135deg, rgba(26, 42, 108, 0.9), rgba(212, 160, 23, 0.3)); }
+
+        /* Mesh gradient */
+        .mesh-gradient {
+            background:
+                radial-gradient(at 20% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(at 80% 80%, rgba(212, 160, 23, 0.12) 0%, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+        }
+
+        /* Orb decorations */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+        }
+
+        /* Form input focus */
+        .form-input:focus {
+            border-color: #d4a017;
+            box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-[#0a0f2c] text-white">
+
+    <!-- Sticky Top Bar -->
+    <div class="sticky-bar text-center py-2 px-4 text-sm font-semibold text-navy-900 z-50 relative">
+        <span>⚡ Get WhatsApp API in 24 Hours – </span>
+        <a href="https://wa.me/message/NIIWHNXMLE4DF1" target="_blank" class="underline hover:no-underline font-bold">Get Started Now →</a>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="sticky top-0 z-50 transition-all duration-300">
+        <div class="glass border-b border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 lg:h-20">
+                    <!-- Logo -->
+                    <div class="flex-shrink-0 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center font-black text-navy-900 text-lg shadow-lg">P</div>
+                        <div>
+                            <span class="text-xl font-bold text-white">PBK</span>
+                            <span class="text-xl font-bold text-gradient"> Webs</span>
+                            <div class="text-[10px] text-gold-400 tracking-widest uppercase -mt-1">Connect. Convert. Scale.</div>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Nav -->
+                    <div class="hidden lg:flex items-center gap-8">
+                        <a href="#solutions" class="nav-link text-sm text-gray-300 hover:text-white transition">Solutions</a>
+                        <a href="#features" class="nav-link text-sm text-gray-300 hover:text-white transition">Features</a>
+                        <a href="#pricing" class="nav-link text-sm text-gray-300 hover:text-white transition">Pricing</a>
+                        <a href="#testimonials" class="nav-link text-sm text-gray-300 hover:text-white transition">Testimonials</a>
+                        <a href="#contact" class="nav-link text-sm text-gray-300 hover:text-white transition">Contact</a>
+                        <a href="https://wa.me/message/NIIWHNXMLE4DF1" target="_blank" class="btn-primary text-navy-900 font-semibold px-6 py-2.5 rounded-full text-sm">
+                            Book Demo
+                        </a>
+                    </div>
+
+                    <!-- Mobile menu button -->
+                    <button id="menuBtn" class="lg:hidden text-white p-2" onclick="toggleMenu()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-80 h-full bg-navy-800/98 backdrop-blur-xl z-50 p-8 shadow-2xl">
+            <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="flex flex-col gap-6 mt-16">
+                <a href="#solutions" onclick="toggleMenu()" class="text-lg text-gray-300 hover:text-gold-400 transition">Solutions</a>
+                <a href="#features" onclick="toggleMenu()" class="text-lg text-gray-300 hover:text-gold-400 transition">Features</a>
+                <a href="#pricing" onclick="toggleMenu()" class="text-lg text-gray-300 hover:text-gold-400 transition">Pricing</a>
+                <a href="#testimonials" onclick="toggleMenu()" class="text-lg text-gray-300 hover:text-gold-400 transition">Testimonials</a>
+                <a href="#contact" onclick="toggleMenu()" class="text-lg text-gray-300 hover:text-gold-400 transition">Contact</a>
+                <a href="https://wa.me/message/NIIWHNXMLE4DF1" target="_blank" class="btn-primary text-navy-900 font-semibold px-6 py-3 rounded-full text-center mt-4">Book Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient relative min-h-screen flex items-center overflow-hidden grid-pattern">
+        <!-- Decorative orbs -->
+        <div class="orb w-96 h-96 bg-gold-500 top-20 -left-48"></div>
+        <div class="orb w-72 h-72 bg-blue-600 bottom-20 right-0"></div>
+        <div class="orb w-64 h-64 bg-purple-600 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+        <!-- Particles -->
+        <div class="particle" style="top:10%;left:10%;animation-delay:0s"></div>
+        <div class="particle" style="top:20%;left:80%;animation-delay:1s"></div>
+        <div class="particle" style="top:60%;left:20%;animation-delay:2s"></div>
+        <div class="particle" style="top:70%;left:70%;animation-delay:3s"></div>
+        <div class="particle" style="top:40%;left:50%;animation-delay:4s"></div>
+        <div class="particle" style="top:80%;left:30%;animation-delay:1.5s"></div>
+        <div class="particle" style="top:15%;left:60%;animation-delay:2.5s"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 glass rounded-full px-5 py-2 mb-8 reveal">
+                        <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+                        <span class="text-sm text-gold-300 font-medium">✅ Meta Verified WhatsApp API Provider</span>
+                    </div>
+
+                    <!-- Headline -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-tight mb-6 reveal">
+                        Grow Your Business with
+                        <span class="text-gradient"> WhatsApp Automation</span>
+                        <span class="inline-block animate-bounce ml-2">🚀</span>
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-lg sm:text-xl text-gray-300 mb-10 max-w-xl mx-auto lg:mx-0 reveal">
+                        Bulk Messaging, Chatbots, Lead Management & Automation – All in One Platform
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start reveal">
+                        <a href="https://wa.me/message/NIIWHNXMLE4DF1" target="_blank" class="btn-primary text-navy-900 font-bold px-8 py-4 rounded-full text-lg flex items-center justify-center gap-2">
+                            <i class="fas fa-calendar-alt"></i> Book Demo
+                        </a>
+                        <a href="https://wa.me/message/NIIWHNXMLE4DF1" target="_blank" class="btn-secondary text-gold-400 font-bold px-8 py-4 rounded-full text-lg flex items-center justify-center gap-2">
+                            <i class="fas fa-rocket"></i> Start Now
+                        </a>
+                    </div>
+
+                    <!-- Trust badges -->
+                    <div class="flex items-center gap-6 mt-10 justify-center lg:justify-start reveal">
+                        <div class="flex -space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 border-2 border-navy-800 flex items-center justify-center text-xs font-bold">A</div>
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-green-600 border-2 border-navy-800 flex items-center justify-center text-xs font-bold">R</div>
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 border-2 border-navy-800 flex items-center justify-center text-xs font-bold">S</div>
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 border-2 border-navy-800 flex items-center justify-center text-xs font-bold">+</div>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-white">500+ Businesses</div>
+                            <div class="text-xs text-gray-400">Trust PBK Webs</div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <i class="fas fa-star text-gold-400 text-sm"></i>
+                            <i class="fas fa-star text-gold-400 text-sm"></i>
+                            <i class="fas fa-star text-gold-400 text-sm"></i>
+                            <i class="fas fa-star text-gold-400 text-sm"></i>
+                            <i class="fas fa-star text-gold-400 text-sm"></i>
+                            <span class="text-sm text-gray-300 ml-1">4.9/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual -->
+                <div class="relative flex justify-center lg:justify-end reveal-right">
+                    <div class="relative">
+                        <!-- Floating phone mockup -->
+                        <div class="float-anim relative">
+                            <div class="w-72 h-[500px] sm:w-80 sm:h-[540px] rounded-[3rem] bg-gradient-to-b from-navy-600 to-navy-800 p-3 shadow-2xl glow-gold">
+                                <div class="w-full h-full rounded-[2.5rem] bg-white overflow-hidden relative">
+                                    <!-- Phone header -->
+                                    <div class="bg-[#075e54] p-4 flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center font-bold text-sm text-navy-900">PBK</div>
+                                        <div>
+                                            <div class="text-white font-semibold text-sm">PBK Webs</div>
+                                            <div class="text-green-200 text-xs">Online</div>
+                                        </div>
+                                    </div>
+                                    <!-- Chat area -->
+                                    <div class="p-4 bg-[#ece5dd] h-full space-y-3">
+                                        <div class="bg-white rounded-lg p-3 max-w-[80%] shadow-sm">
+                                            <p class="text-gray-800 text-sm">👋 Welcome to PBK Webs!</p>
+                                            <span class="text-xs text-gray-400">10:00 AM</span>
+                                        </div>
+                                        <div class="bg-white rounded-lg p-3 max-w-[80%] shadow-sm">
+                                            <p class="text-gray-800 text-sm">How can we help automate your business? 🚀</p>
+                                            <span class="text-xs text-gray-400">10:01 AM</span>
+                                        </div>
+                                        <div class="bg-[#dcf8c6] rounded-lg p-3 max-w-[80%] ml-auto shadow-sm">
+                                            <p class="text-gray-800 text-sm">I need WhatsApp API!</p>
+                                            <span class="text-xs text-gray-400">10:02 AM ✓✓</span>
+                                        </div>
+                                        <div class="bg-white rounded-lg p-3 max-w-[80%] shadow-sm">
+                                            <p class="text-gray-800 text-sm">Great! We'll set it up in 24 hours ⚡</p>
+                                            <span class="text-xs text-gray-400">10:02 AM</span>
+                                        </div>
+                                        <div class="flex gap-2 flex-wrap mt-2">
+                                            <span class="bg-blue-50 text-blue-600 text-xs px-3 py-1.5 rounded-full border border-blue-200">📞 Book Demo</span>
+                                            <span class="bg-green-50 text-green-600 text-xs px-3 py-1.5 rounded-full border border-green-200">💰 Pricing</span>
+                                            <span class="bg-purple-50 text-purple-600 text-xs px-3 py-1.5 rounded-full border border-purple-200">🤖 Features</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating elements around phone -->
+                        <div class="absolute -top-4 -left-16 float-anim-delay glass rounded-2xl p-4 shadow-xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center">
+                                    <i class="fas fa-check text-green-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold">Messages Sent</div>
+                                    <div class="text-green-400 text-lg font-bold">1,24,500+</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute -bottom-4 -right-12 float-anim glass rounded-2xl p-4 shadow-xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center">
+                                    <i class="fas fa-users text-gold-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold">Active Users</div>
+                                    <div class="text-gold-400 text-lg font-bold">500+</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carousel / Testimonial Ticker -->
+    <section class="py-6 bg-navy-800/50 border-y border-white/5 overflow-hidden">
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <div class="flex items-center gap-12 px-6 whitespace-nowrap">
+                    <span class="text-gray-400 text-sm flex items-center gap-2"><i class="fas fa-star text-gold-400"></i> "PBK Webs transformed our customer engagement!" – Retailer</span>
+                    <span class="text-gray-400 text-sm flex items-center gap-2"><i class="fas fa-star text-gold-400"></i> "Best WhatsApp API provider in India" – EdTech Startup</span>
+                    <span class="text-gray-400 text-sm flex items-center gap-2"><i class="fas fa-star text-gold-400"></i> "Setup in 24 hours, amazing support!" – E-commerce Brand</span>
+                    <span class="text-gray-400 text-sm flex items-center gap-2"><i class="fas fa-star text-gold-400"></i> "Our leads doubled in 30 days!" – Real Estate Agency</span>
+                    <span class="text-gray-400 text-sm flex items-center gap-2"><i class="fas fa-star text-gold-400"></i> "Chatbot automation saved us 100+ hours monthly" – Healthcare</span>
+                    <span class="text-gray-400 text-sm flex items-center gap-2"><i class="fas fa-star text-gold-400"></i> "Excellent HRMS platform for our team" – IT Company</span>
+                </div>
+                <div class="flex items-center gap-12 px-6 whitespace-nowrap">
+                    <span class="text-gray-400 text-sm flex items-center gap-2"><i class="fas fa-star text-gold-400"></i> "PBK Webs transformed our customer engagement!" – Retailer</span>
+                    <span class="text-gray-400 text-sm flex items-center gap-2"><i class="fas fa-star text-gold-400"></i> "Best WhatsApp API provider in India" – EdTech Startup</span>
+                    <span class="text-gray-400 text-sm flex items-center gap-2"><i class="fas fa-star text-gold-400"></i> "Setup in 24 hours, amazing support!" – E-commerce Brand</span>
+                    <span class="text-gray-400 text-sm flex items-center gap-2"><i class="fas fa-star text-gold-400"></i> "Our leads doubled in 30 days!" – Real Estate Agency</span>
+                    <span class="text-gray-400 text-sm flex items-center gap-2"><i class="fas fa-star text-gold-400"></i> "Chatbot automation saved us 100+ hours monthly" – Healthcare</span>
+                    <span class="text-gray-400 text-sm flex items-center gap-2"><i class="fas fa-star text-gold-400"></i> "Excellent HRMS platform for our team" – IT Company</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients / Trusted By -->
+    <section class="py-16 section-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-gray-400 text-sm font-medium mb-10 tracking-wider uppercase reveal">Trusted by 500+ Businesses Across India</p>
+            <div class="overflow-hidden">
+                <div class="clients-track">
+                    <div class="flex items-center gap-16 px-8">
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">🏥 Healthcare</div>
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">🎓 EdTech</div>
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">🛒 E-Commerce</div>
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">🏘️ Real Estate</div>
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">💼 BFSI</div>
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">🚗 Automobile</div>
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">✈️ Travel</div>
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">🍔 F&B</div>
+                    </div>
+                    <div class="flex items-center gap-16 px-8">
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">🏥 Healthcare</div>
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">🎓 EdTech</div>
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">🛒 E-Commerce</div>
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">🏘️ Real Estate</div>
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">💼 BFSI</div>
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">🚗 Automobile</div>
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">✈️ Travel</div>
+                        <div class="glass rounded-xl px-8 py-4 text-gray-400 font-bold text-lg whitespace-nowrap hover:text-gold-400 transition">🍔 F&B</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Solutions Section -->
+    <section id="solutions" class="py-24 section-mixed relative overflow-hidden">
+        <div class="orb w-80 h-80 bg-gold-500 -top-40 -right-40"></div>
+        <div class="orb w-64 h-64 bg-blue-500 bottom-0 -left-32"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block glass rounded-full px-4 py-1.5 text-gold-400 text-sm font-medium mb-4">💡 Our Core Solutions</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+                    Everything You Need to
+                    <span class="text-gradient"> Scale</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Powerful tools designed to automate, manage, and grow every aspect of your business</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <a href="https://automate.pbkwebs.com" target="_blank" class="glass-card rounded-2xl p-8 group reveal" style="transition-delay: 0.1s">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-400/20 to-green-600/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fab fa-whatsapp text-3xl text-green-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-gold-400 transition">WhatsApp Business API & Automation</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Automate chats, bulk messaging, chatbot flows & lead conversion</p>
+                    <div class="flex items-center gap-2 text-gold-400 text-sm font-semibold">
+                        <span>Explore</span>
+                        <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="https://social.pbkwebs.com" target="_blank" class="glass-card rounded-2xl p-8 group reveal" style="transition-delay: 0.2s">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-400/20 to-purple-600/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-share-nodes text-3xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-gold-400 transition">Social Media Management</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Manage posts, automate content & grow your brand presence</p>
+                    <div class="flex items-center gap-2 text-gold-400 text-sm font-semibold">
+                        <span>Explore</span>
+                        <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="https://ats.pbkwebs.com" target="_blank" class="glass-card rounded-2xl p-8 group reveal" style="transition-delay: 0.3s">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-400/20 to-blue-600/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-user-tie text-3xl text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-gold-400 transition">Applicant Tracking System (ATS)</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Streamline hiring, manage candidates & automate recruitment</p>
+                    <div class="flex items-center gap-2 text-gold-400 text-sm font-semibold">
+                        <span>Explore</span>
+                        <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Card 4 -->
+                <a href="https://hrms.pbkwebs.com" target="_blank" class="glass-card rounded-2xl p-8 group reveal" style="transition-delay: 0.4s">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400/20 to-gold-600/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-building text-3xl text-gold-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-gold-400 transition">HRMS Platform</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">Manage employees, payroll, attendance & HR operations</p>
+                    <div class="flex items-center gap-2 text-gold-400 text-sm font-semibold">
+                        <span>Explore</span>
+                        <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-24 section-dark relative grid-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block glass rounded-full px-4 py-1.5 text-gold-400 text-sm font-medium mb-4">🔧 Services</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+                    Comprehensive
+                    <span class="text-gradient"> Services</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">End-to-end solutions for your business communication needs</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="neu-card p-6 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center mb-4"><i class="fab fa-whatsapp text-green-400 text-xl"></i></div>
+                    <h3 class="font-bold text-lg mb-2">WhatsApp API Setup</h3>
+                    <p class="text-gray-400 text-sm">Complete API integration with Meta verification in 24 hours</p>
+                </div>
+                <div class="neu-card p-6 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center mb-4"><i class="fas fa-robot text-blue-400 text-xl"></i></div>
+                    <h3 class="font-bold text-lg mb-2">Chatbot Development</h3>
+                    <p class="text-gray-400 text-sm">Custom AI-powered chatbots for automated customer engagement</p>
+                </div>
+                <div class="neu-card p-6 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-4"><i class="fas fa-paper-plane text-purple-400 text-xl"></i></div>
+                    <h3 class="font-bold text-lg mb-2">Bulk Messaging</h3>
+                    <p class="text-gray-400 text-sm">Send thousands of personalized messages with templates</p>
+                </div>
+                <div class="neu-card p-6 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/20 flex items-center justify-center mb-4"><i class="fas fa-chart-line text-gold-400 text-xl"></i></div>
+                    <h3 class="font-bold text-lg mb-2">Lead Management</h3>
+                    <p class="text-gray-400 text-sm">Capture, track, and convert leads with CRM integration</p>
+                </div>
+                <div class="neu-card p-6 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center mb-4"><i class="fas fa-code text-cyan-400 text-xl"></i></div>
+                    <h3 class="font-bold text-lg mb-2">API Integrations</h3>
+                    <p class="text-gray-400 text-sm">Connect with CRM, ERP, and third-party platforms seamlessly</p>
+                </div>
+                <div class="neu-card p-6 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center mb-4"><i class="fas fa-headset text-pink-400 text-xl"></i></div>
+                    <h3 class="font-bold text-lg mb-2">24/7 Support</h3>
+                    <p class="text-gray-400 text-sm">Dedicated account manager and round-the-clock technical support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 section-navy relative overflow-hidden">
+        <div class="orb w-96 h-96 bg-purple-600 top-0 right-0"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block glass rounded-full px-4 py-1.5 text-gold-400 text-sm font-medium mb-4">⚡ Features</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+                    Powerful
+                    <span class="text-gradient"> Features</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Built for performance, designed for growth</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div class="glass-card rounded-2xl p-6 text-center group reveal">
+                    <div class="text-4xl mb-4 feature-icon inline-block">📨</div>
+                    <h4 class="font-semibold text-sm">Bulk Messaging</h4>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center group reveal">
+                    <div class="text-4xl mb-4 feature-icon inline-block">🤖</div>
+                    <h4 class="font-semibold text-sm">AI Chatbots</h4>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center group reveal">
+                    <div class="text-4xl mb-4 feature-icon inline-block">📊</div>
+                    <h4 class="font-semibold text-sm">Analytics Dashboard</h4>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center group reveal">
+                    <div class="text-4xl mb-4 feature-icon inline-block">👥</div>
+                    <h4 class="font-semibold text-sm">Team Inbox</h4>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center group reveal">
+                    <div class="text-4xl mb-4 feature-icon inline-block">📋</div>
+                    <h4 class="font-semibold text-sm">Template Manager</h4>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center group reveal">
+                    <div class="text-4xl mb-4 feature-icon inline-block">🔗</div>
+                    <h4 class="font-semibold text-sm">CRM Integration</h4>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center group reveal">
+                    <div class="text-4xl mb-4 feature-icon inline-block">⏰</div>
+                    <h4 class="font-semibold text-sm">Scheduled Messages</h4>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center group reveal">
+                    <div class="text-4xl mb-4 feature-icon inline-block">🔒</div>
+                    <h4 class="font-semibold text-sm">End-to-End Encryption</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 stats-bg"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center reveal">
+                    <div class="text-4xl lg:text-5xl font-black text-gradient counter" data-target="500">0</div>
+                    <div class="text-sm text-gray-300 mt-2">Happy Clients</div>
+                </div>
+                <div class="text-center reveal">
+                    <div class="text-4xl lg:text-5xl font-black text-gradient counter" data-target="10">0</div>
+                    <div class="text-sm text-gray-300 mt-2">Million+ Messages Sent</div>
+                </div>
+                <div class="text-center reveal">
+                    <div class="text-4xl lg:text-5xl font-black text-gradient counter" data-target="99">0</div>
+                    <div class="text-sm text-gray-300 mt-2">% Uptime</div>
+                </div>
+                <div class="text-center reveal">
+                    <div class="text-4xl lg:text-5xl font-black text-gradient counter" data-target="24">0</div>
+                    <div class="text-sm text-gray-300 mt-2">Hours Setup Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 section-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal-left">
+                    <span class="inline-block glass rounded-full px-4 py-1.5 text-gold-400 text-sm font-medium mb-4">🏆 Why Choose Us</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-6">
+                        Why Businesses
+                        <span class="text-gradient"> Choose PBK Webs</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-8">We're not just a tool provider – we're your growth partner. From setup to scaling, we're with you every step.</p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Meta Verified Partner</h4>
+                                <p class="text-gray-400 text-sm">Official WhatsApp Business API provider with direct Meta partnership</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-bolt text-blue-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">24-Hour Setup</h4>
+                                <p class="text-gray-400 text-sm">Get your WhatsApp API live in just 24 hours with full support</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-shield-alt text-purple-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">99.9% Uptime</h4>
+                                <p class="text-gray-400 text-sm">Enterprise-grade infrastructure ensuring your business never stops</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gold-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-headset text-gold-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Dedicated Support</h4>
+                                <p class="text-gray-400 text-sm">Personal account manager and 24/7 technical assistance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-right relative">
+                    <div class="glass rounded-3xl p-8 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-gold-500/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                        <div class="absolute bottom-0 left-0 w-24 h-24 bg-blue-500/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+
+                        <div class="grid grid-cols-2 gap-6 relative z-10">
+                            <div class="glass-card rounded-xl p-6 text-center">
+                                <div class="text-3xl font-black text-gradient">500+</div>
+                                <div class="text-xs text-gray-400 mt-1">Active Clients</div>
+                            </div>
+                            <div class="glass-card rounded-xl p-6 text-center">
+                                <div class="text-3xl font-black text-gradient">10M+</div>
+                                <div class="text-xs text-gray-400 mt-1">Messages/Month</div>
+                            </div>
+                            <div class="glass-card rounded-xl p-6 text-center">
+                                <div class="text-3xl font-black text-gradient">15+</div>
+                                <div class="text-xs text-gray-400 mt-1">Industries</div>
+                            </div>
+                            <div class="glass-card rounded-xl p-6 text-center">
+                                <div class="text-3xl font-black text-gradient">4.9★</div>
+                                <div class="text-xs text-gray-400 mt-1">User Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="py-24 section-mixed relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block glass rounded-full px-4 py-1.5 text-gold-400 text-sm font-medium mb-4">🎯 Use Cases</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+                    Built for
+                    <span class="text-gradient"> Every Industry</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-8 reveal">
+                    <div class="text-3xl mb-4">🛒</div>
+                    <h3 class="font-bold text-lg mb-2">E-Commerce</h3>
+                    <p class="text-gray-400 text-sm">Order confirmations, abandoned cart recovery, product catalogs & customer support automation</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 reveal">
+                    <div class="text-3xl mb-4">🎓</div>
+                    <h3 class="font-bold text-lg mb-2">Education</h3>
+                    <p class="text-gray-400 text-sm">Student notifications, admission queries, fee reminders & course updates via WhatsApp</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 reveal">
+                    <div class="text-3xl mb-4">🏥</div>
+                    <h3 class="font-bold text-lg mb-2">Healthcare</h3>
+                    <p class="text-gray-400 text-sm">Appointment reminders, prescription delivery, lab reports & patient engagement</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 reveal">
+                    <div class="text-3xl mb-4">🏘️</div>
+                    <h3 class="font-bold text-lg mb-2">Real Estate</h3>
+                    <p class="text-gray-400 text-sm">Property listings, virtual tours, lead nurturing & automated follow-ups</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 reveal">
+                    <div class="text-3xl mb-4">💼</div>
+                    <h3 class="font-bold text-lg mb-2">BFSI</h3>
+                    <p class="text-gray-400 text-sm">Transaction alerts, KYC updates, loan applications & insurance renewals</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 reveal">
+                    <div class="text-3xl mb-4">🍔</div>
+                    <h3 class="font-bold text-lg mb-2">Food & Beverage</h3>
+                    <p class="text-gray-400 text-sm">Order tracking, menu sharing, loyalty programs & delivery notifications</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-24 section-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block glass rounded-full px-4 py-1.5 text-gold-400 text-sm font-medium mb-4">🔄 How It Works</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+                    Get Started in
+                    <span class="text-gradient"> 3 Simple Steps</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Connecting line -->
+                <div class="hidden md:block absolute top-20 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-gold-500/50 via-blue-500/50 to-gold-500/50"></div>
+
+                <div class="text-center relative reveal">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-2xl font-black text-navy-900 mx-auto mb-6 relative z-10">1</div>
+                    <h3 class="text-xl font-bold mb-3">Sign Up & Connect</h3>
+                    <p class="text-gray-400 text-sm">Register your business and connect your WhatsApp number with our platform</p>
+                </div>
+                <div class="text-center relative reveal">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-2xl font-black text-white mx-auto mb-6 relative z-10">2</div>
+                    <h3 class="text-xl font-bold mb-3">Configure & Customize</h3>
+                    <p class="text-gray-400 text-sm">Set up chatbots, templates, and automation workflows tailored to your needs</p>
+                </div>
+                <div class="text-center relative reveal">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center text-2xl font-black text-white mx-auto mb-6 relative z-10">3</div>
+                    <h3 class="text-xl font-bold mb-3">Launch & Scale</h3>
+                    <p class="text-gray-400 text-sm">Go live with automated messaging and watch your business grow exponentially</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 section-navy relative overflow-hidden">
+        <div class="orb w-80 h-80 bg-gold-500 top-20 left-0"></div>
+        <div class="orb w-64 h-64 bg-blue-600 bottom-20 right-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block glass rounded-full px-4 py-1.5 text-gold-400 text-sm font-medium mb-4">💰 Pricing</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+                    Simple, Transparent
+                    <span class="text-gradient"> Pricing</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Choose the plan that fits your business needs</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Starter -->
+                <div class="glass-card rounded-3xl p-8 reveal">
+                    <div class="text-sm text-gray-400 font-medium mb-2">STARTER</div>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span class="text-4xl font-black text-white">₹10,000</span>
+                        <span class="text-gray-400 text-sm">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> WhatsApp API Access</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Up to 5,000 Messages/month</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Basic Chatbot</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Template Messages</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Email Support</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-400"><i class="fas fa-times text-gray-600"></i> Team Inbox</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-400"><i class="fas fa-times text-gray-600"></i> API Integrations</li>
+                    </ul>
+                    <a href="https://wa.me/message/NIIWHNXMLE4DF1" target="_blank" class="btn-secondary block text-center text-gold-400 font-semibold px-6 py-3 rounded-full">Get Started</a>
+                </div>
+
+                <!-- Pro -->
+                <div class="glass-card rounded-3xl p-8 pricing-popular reveal border-gold-500/40">
+                    <div class="text-sm text-gold-400 font-medium mb-2">PRO</div>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span class="text-4xl font-black text-white">₹15,000</span>
+                        <span class="text-gray-400 text-sm">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Everything in Starter</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Up to 25,000 Messages/month</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Advanced Chatbot Flows</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Team Inbox (3 Agents)</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> CRM Integration</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Analytics Dashboard</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Priority Support</li>
+                    </ul>
+                    <a href="https://wa.me/message/NIIWHNXMLE4DF1" target="_blank" class="btn-primary block text-center text-navy-900 font-bold px-6 py-3 rounded-full">Get Started</a>
+                </div>
+
+                <!-- Diamond -->
+                <div class="glass-card rounded-3xl p-8 reveal">
+                    <div class="text-sm text-purple-400 font-medium mb-2">DIAMOND</div>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span class="text-4xl font-black text-white">Premium</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Everything in Pro</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Unlimited Messages</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Custom Chatbot AI</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Unlimited Agents</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Custom API Development</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> White-Label Solution</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i class="fas fa-check text-green-400"></i> Dedicated Account Manager</li>
+                    </ul>
+                    <a href="https://wa.me/message/NIIWHNXMLE4DF1" target="_blank" class="btn-secondary block text-center text-gold-400 font-semibold px-6 py-3 rounded-full">Contact Sales</a>
+                </div>
+            </div>
+
+            <!-- Add-ons -->
+            <div class="mt-20 reveal">
+                <h3 class="text-2xl font-bold text-center mb-10">🧩 Add-ons</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                    <div class="glass-card rounded-xl p-5 text-center">
+                        <div class="text-2xl mb-2">🤖</div>
+                        <div class="font-bold text-sm">Chatbot</div>
+                        <div class="text-gold-400 font-bold mt-1">₹300<span class="text-xs text-gray-400">/mo</span></div>
+                    </div>
+                    <div class="glass-card rounded-xl p-5 text-center">
+                        <div class="text-2xl mb-2">⏰</div>
+                        <div class="font-bold text-sm">Reminder</div>
+                        <div class="text-gold-400 font-bold mt-1">₹300<span class="text-xs text-gray-400">/mo</span></div>
+                    </div>
+                    <div class="glass-card rounded-xl p-5 text-center">
+                        <div class="text-2xl mb-2">📱</div>
+                        <div class="font-bold text-sm">WABA</div>
+                        <div class="text-gold-400 font-bold mt-1">₹300<span class="text-xs text-gray-400">/mo</span></div>
+                    </div>
+                    <div class="glass-card rounded-xl p-5 text-center">
+                        <div class="text-2xl mb-2">👥</div>
+                        <div class="font-bold text-sm">Team Inbox</div>
+                        <div class="text-gold-400 font-bold mt-1">₹300<span class="text-xs text-gray-400">/mo</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-24 section-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block glass rounded-full px-4 py-1.5 text-gold-400 text-sm font-medium mb-4">💬 Testimonials</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+                    What Our Clients
+                    <span class="text-gradient"> Say</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card rounded-2xl p-8 reveal">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-6 leading-relaxed">"PBK Webs completely transformed how we communicate with customers. The WhatsApp API setup was done in under 24 hours and the chatbot is incredibly smart!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center font-bold text-sm">RS</div>
+                        <div>
+                            <div class="font-semibold text-sm">Rahul Sharma</div>
+                            <div class="text-xs text-gray-400">E-Commerce Owner</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 reveal">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-6 leading-relaxed">"The bulk messaging feature has been a game-changer for our marketing campaigns. We've seen a 3x increase in response rates compared to email."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center font-bold text-sm">PP</div>
+                        <div>
+                            <div class="font-semibold text-sm">Priya Patel</div>
+                            <div class="text-xs text-gray-400">Marketing Director</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 reveal">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                        <i class="fas fa-star text-gold-400 text-sm"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-6 leading-relaxed">"Their HRMS and ATS platforms are incredibly well-built. We've streamlined our entire HR operations. The support team is always responsive and helpful."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center font-bold text-sm">AK</div>
+                        <div>
+                            <div class="font-semibold text-sm">Amit Kumar</div>
+                            <div class="text-xs text-gray-400">HR Manager, IT Firm</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 section-mixed relative">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block glass rounded-full px-4 py-1.5 text-gold-400 text-sm font-medium mb-4">❓ FAQ</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+                    Frequently Asked
+                    <span class="text-gradient"> Questions</span>
+                </h2>
+            </div>
+
+            <div class="space-y-4 reveal">
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full text-left p-6 flex items-center justify-between" onclick="toggleFAQ(this)">
+                        <span class="font-semibold">What is WhatsApp Business API?</span>
+                        <i class="fas fa-chevron-down text-gold-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-0">
+                        <p class="text-gray-400 text-sm pb-6">WhatsApp Business API is an enterprise-grade solution by Meta that allows businesses to send automated messages, integrate chatbots, manage conversations at scale, and connect with customers on WhatsApp in a professional manner.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full text-left p-6 flex items-center justify-between" onclick="toggleFAQ(this)">
+                        <span class="font-semibold">How quickly can I get started?</span>
+                        <i class="fas fa-chevron-down text-gold-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-0">
+                        <p class="text-gray-400 text-sm pb-6">We can set up your WhatsApp Business API within 24 hours. Our team handles the entire process including Meta verification, number registration, and initial configuration.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full text-left p-6 flex items-center justify-between" onclick="toggleFAQ(this)">
+                        <span class="font-semibold">Do you provide chatbot development?</span>
+                        <i class="fas fa-chevron-down text-gold-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-0">
+                        <p class="text-gray-400 text-sm pb-6">Yes! We build custom AI-powered chatbots tailored to your business needs. From simple FAQ bots to complex conversation flows with lead qualification and CRM integration.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full text-left p-6 flex items-center justify-between" onclick="toggleFAQ(this)">
+                        <span class="font-semibold">Is there a free trial available?</span>
+                        <i class="fas fa-chevron-down text-gold-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-0">
+                        <p class="text-gray-400 text-sm pb-6">We offer a free demo session where we showcase the platform's capabilities. Contact us on WhatsApp to schedule your personalized demo and discuss your requirements.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full text-left p-6 flex items-center justify-between" onclick="toggleFAQ(this)">
+                        <span class="font-semibold">Can I integrate with my existing CRM?</span>
+                        <i class="fas fa-chevron-down text-gold-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-0">
+                        <p class="text-gray-400 text-sm pb-6">Absolutely! Our platform integrates seamlessly with popular CRMs like Salesforce, HubSpot, Zoho, and custom solutions. We also provide open APIs for custom integrations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 section-dark relative overflow-hidden">
+        <div class="orb w-72 h-72 bg-gold-500 top-20 right-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block glass rounded-full px-4 py-1.5 text-gold-400 text-sm font-medium mb-4">📬 Contact Us</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4">
+                    Let's
+                    <span class="text-gradient"> Connect</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Ready to transform your business communication? Get in touch with us today.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="reveal-left">
+                    <div class="space-y-8">
+                        <div class="glass-card rounded-2xl p-6 flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-xl bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fab fa-whatsapp text-green-400 text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-400">WhatsApp / Phone</div>
+                                <a href="tel:+918237462955" class="font-bold text-lg hover:text-gold-400 transition">+91 8237462955</a>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6 flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-xl bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-blue-400 text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-400">Email</div>
+                                <a href="mailto:contact@pbkwebs.com" class="font-bold hover:text-gold-400 transition block">contact@pbkwebs.com</a>
+                                <a href="mailto:pbkwebs@zohomail.in" class="text-sm text-gray-400 hover:text-gold-400 transition">pbkwebs@zohomail.in</a>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6 flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-globe text-purple-400 text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-400">Website</div>
+                                <span class="font-bold hover:text-gold-400 transition">www.pbkwebs.com</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6 flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-xl bg-gold-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-gold-400 text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-400">Business Hours</div>
+                                <span class="font-bold">Mon - Sat: 9 AM - 7 PM IST</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="reveal-right">
+                    <form class="glass rounded-3xl p-8 space-y-6" onsubmit="handleSubmit(event)">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Your Name *</label>
+                                <input type="text" required class="form-input w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 outline-none transition" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Phone *</label>
+                                <input type="tel" required class="form-input w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 outline-none transition" placeholder="+91 XXXXXXXXXX">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Email *</label>
+                            <input type="email" required class="form-input w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 outline-none transition" placeholder="you@company.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Business Type</label>
+                            <select class="form-input w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white outline-none transition">
+                                <option value="" class="bg-navy-800">Select Business Type</option>
+                                <option value="ecommerce" class="bg-navy-800">E-Commerce</option>
+                                <option value="education" class="bg-navy-800">Education</option>
+                                <option value="healthcare" class="bg-navy-800">Healthcare</option>
+                                <option value="realestate" class="bg-navy-800">Real Estate</option>
+                                <option value="bfsi" class="bg-navy-800">BFSI</option>
+                                <option value="it" class="bg-navy-800">IT & Software</option>
+                                <option value="other" class="bg-navy-800">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                            <textarea rows="4" class="form-input w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 outline-none transition resize-none" placeholder="Tell us about your requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full text-navy-900 font-bold px-8 py-4 rounded-xl text-lg flex items-center justify-center gap-2">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                        <p class="text-xs text-gray-500 text-center">We'll get back to you within 2 hours during business hours.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-700 via-navy-600 to-navy-700"></div>
+        <div class="absolute inset-0 mesh-gradient"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-6">
+                Ready to
+                <span class="text-gradient"> Transform</span>
+                Your Business?
+            </h2>
+            <p class="text-gray-300 text-lg mb-10 max-w-2xl mx-auto">Join 500+ businesses already growing with PBK Webs. Get started today and see results in 24 hours.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/message/NIIWHNXMLE4DF1" target="_blank" class="btn-primary text-navy-900 font-bold px-10 py-4 rounded-full text-lg flex items-center justify-center gap-2">
+                    <i class="fas fa-rocket"></i> Start Free Demo
+                </a>
+                <a href="tel:+918237462955" class="btn-secondary text-gold-400 font-bold px-10 py-4 rounded-full text-lg flex items-center justify-center gap-2">
+                    <i class="fas fa-phone"></i> Call Us Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 bg-[#060a1c] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Company -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center font-black text-navy-900 text-lg">P</div>
+                        <div>
+                            <span class="text-xl font-bold text-white">PBK</span>
+                            <span class="text-xl font-bold text-gradient"> Webs</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">India's leading WhatsApp API provider. Connect. Convert. Scale your business with automation.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-gold-400 transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-gold-400 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-gold-400 transition"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-gold-400 transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Solutions -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Solutions</h4>
+                    <ul class="space-y-3">
+                        <li><a href="https://automate.pbkwebs.com" target="_blank" class="text-gray-400 text-sm hover:text-gold-400 transition">WhatsApp API</a></li>
+                        <li><a href="https://social.pbkwebs.com" target="_blank" class="text-gray-400 text-sm hover:text-gold-400 transition">Social Media Management</a></li>
+                        <li><a href="https://ats.pbkwebs.com" target="_blank" class="text-gray-400 text-sm hover:text-gold-400 transition">Applicant Tracking (ATS)</a></li>
+                        <li><a href="https://hrms.pbkwebs.com" target="_blank" class="text-gray-400 text-sm hover:text-gold-400 transition">HRMS Platform</a></li>
+                        <li><a href="#" class="text-gray-400 text-sm hover:text-gold-400 transition">Chatbot Development</a></li>
+                        <li><a href="#" class="text-gray-400 text-sm hover:text-gold-400 transition">Bulk Messaging</a></li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#solutions" class="text-gray-400 text-sm hover:text-gold-400 transition">Solutions</a></li>
+                        <li><a href="#features" class="text-gray-400 text-sm hover:text-gold-400 transition">Features</a></li>
+                        <li><a href="#pricing" class="text-gray-400 text-sm hover:text-gold-400 transition">Pricing</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 text-sm hover:text-gold-400 transition">Testimonials</a></li>
+                        <li><a href="#contact" class="text-gray-400 text-sm hover:text-gold-400 transition">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 text-sm hover:text-gold-400 transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-gray-400 text-sm">
+                            <i class="fas fa-phone text-gold-400"></i>
+                            <a href="tel:+918237462955" class="hover:text-gold-400 transition">+91 8237462955</a>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400 text-sm">
+                            <i class="fas fa-envelope text-gold-400"></i>
+                            <a href="mailto:contact@pbkwebs.com" class="hover:text-gold-400 transition">contact@pbkwebs.com</a>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400 text-sm">
+                            <i class="fas fa-envelope text-gold-400"></i>
+                            <a href="mailto:pbkwebs@zohomail.in" class="hover:text-gold-400 transition">pbkwebs@zohomail.in</a>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-400 text-sm">
+                            <i class="fas fa-map-marker-alt text-gold-400 mt-1"></i>
+                            <span>India</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-gray-500 text-sm">© 2024 PBK Webs. All rights reserved.</p>
+                <p class="text-gray-500 text-sm">Made with ❤️ in India | Connect. Convert. Scale.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/message/NIIWHNXMLE4DF1" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="white">
+            <path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.5 1.134 6.742 3.06 9.37L1.058 31.37l6.206-1.966C9.816 31.07 12.79 32 16.004 32 24.826 32 32 24.824 32 16S24.826 0 16.004 0zm9.314 22.594c-.39 1.098-1.924 2.012-3.172 2.278-.856.18-1.972.324-5.732-1.232-4.808-1.99-7.906-6.876-8.146-7.194-.23-.318-1.936-2.576-1.936-4.914s1.226-3.486 1.662-3.964c.436-.478.952-.598 1.27-.598.316 0 .632.002.908.016.292.014.682-.11 1.068.814.39.938 1.328 3.236 1.444 3.47.116.234.194.508.038.814-.156.318-.234.508-.468.786-.234.276-.49.616-.702.828-.234.234-.478.488-.206.958.272.468 1.21 1.996 2.598 3.234 1.786 1.594 3.29 2.088 3.758 2.322.468.234.742.196 1.014-.116.272-.318 1.172-1.364 1.484-1.836.312-.468.624-.39 1.054-.234.432.156 2.726 1.286 3.194 1.52.468.234.78.352.896.546.116.196.116 1.118-.274 2.216z"/>
+        </svg>
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('open');
+        }
+
+        // FAQ toggle
+        function toggleFAQ(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            const allContents = document.querySelectorAll('.faq-content');
+            const allIcons = document.querySelectorAll('.faq-btn i');
+
+            allContents.forEach(c => {
+                if (c !== content) c.classList.remove('open');
+            });
+            allIcons.forEach(i => {
+                if (i !== icon) i.style.transform = 'rotate(0deg)';
+            });
+
+            content.classList.toggle('open');
+            icon.style.transform = content.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        // Form submit handler
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fas fa-check-circle"></i> Message Sent!';
+            btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            btn.style.color = 'white';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+                btn.style.background = '';
+                btn.style.color = '';
+                e.target.reset();
+            }, 3000);
+        }
+
+        // Scroll reveal animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const windowHeight = window.innerHeight;
+                const elementTop = counter.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100 && !counter.dataset.animated) {
+                    counter.dataset.animated = 'true';
+                    let current = 0;
+                    const increment = target / 60;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        counter.textContent = Math.floor(current) + (target === 99 ? '.9%' : target === 10 ? 'M+' : '+');
+                    }, 30);
+                }
+            });
+        }
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+            lastScroll = currentScroll;
+
+            reveal();
+            animateCounters();
+        });
+
+        // Initial reveal check
+        window.addEventListener('load', () => {
+            reveal();
+            animateCounters();
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
